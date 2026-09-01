@@ -10,9 +10,13 @@
 
 PagerAlarm ist ein MicroPython-Projekt für den D1 Mini (ESP8266), das erkennt, wenn ein Feuerwehr-Pager in der Dockingstation über einen Alarm ausgelöst wird und über MQTT diesen Alarm weitergibt.
 
-#### Für welche Pager funktioniert das?
+#### Für welche Melder funktioniert das?
 
-Das System erkennt nicht den Pager selbst, sondern den **elektrischen Kontakt über ein verbautes Relais**. Jeder Pager oder Melder, der einen Schließkontakt bei der Dockingstation hat, funktioniert.
+Das System erkennt nicht den Melder selbst, sondern den **elektrischen Kontakt über ein verbautes Relais an der Dockingstation vom Melder**. Jeder Pager oder Melder, der einen Schließkontakt bei der Dockingstation hat, funktioniert.
+
+#### Warum der Umweg über den D1 Mini?
+
+An der Stelle habe ich schon ein Node Red und MQTT-Broker in meinem Heimnetz, der mit meiner Heimautomation gekoppelt ist. Es gibt Anleitungen, die ein ähnliches Konzept mit Node Red direkt an einem Raspberry Pi Zero 2 zeigen. Mein Problem an der Stelle, der Raspberry Pi Zero 2 und die Dockingstation vom Melder brauchen eine separate Spannungsversorgnung, was ich nicht wollte.
 
 #### Brauche ich spezielle Hardware?
 
@@ -48,13 +52,17 @@ Das ist das gewünschte Verhalten! Der 40-Sekunden-Cooldown verhindert, dass bei
 
 Die PCB-Platine musst du dir selber fräsen oder über einen Anbieter herstellen lassen. Hast du eine kleine Fräse daheim, kannst du diese darauf fertigen. Den D1 Mini kannst du bei üblichen Onlineshops erwerben.
 
+#### Kann ich auch ein Breadboard dafür verwenden?
+
+Die grundlegende Shaltung ist nicht kompliziert, einzig die Stromversorgung zum D1 Mini und Melder könnte kompliziert werden. Es steht dir aber natürlich frei, den Grundaufbau anders umzusetzen.
+
 #### Kann ich den Aufbau ohne 3D-Drucker machen?
 
 Ja. Das Gehäuse ist rein optisch/praktisch. Die Platine kann auch frei verbaut werden. Dabei ist aber darauf zu achten, dass freie Kontaktpunkte zu Kurzschlüsse und Fehlverhalten führen kann.
 
 #### Was ist der Unterschied zwischen USB Typ A und Typ B?
 
-- **Typ B** = Stromversorgung für die PCB und Pager (z.B. von einem USB-Netzteil)
+- **Typ B** = Stromversorgung für die PCB und Melder (z.B. von einem USB-Netzteil)
 - **Typ A** = Stromausgang zur Dockingstation
 
 #### Reicht ein 100 Ω Widerstand für die LED?
@@ -69,13 +77,13 @@ Nein die Platine ist so aufgebaut, dass der Widerstand, sofern du auch die LED n
 
 #### Brauche ich zwingend MQTT?
 
-Ja, dieses Projekt zielt darauf ab, dass der Pageralarm-Status an einen MQTT-Broker gesendet wird. Das ist mit einem Raspberry Pi oder freie Heimautomation kein Hexenwerk und schnell erledigt.
+Ja, dieses Projekt zielt darauf ab, dass der Melderalarm-Status an einen MQTT-Broker gesendet wird. Das ist mit einem Raspberry Pi oder freie Heimautomation kein Hexenwerk und schnell erledigt.
 
 #### Brauche ich zwingend Node-RED?
 
 Nein. Node-RED ist optional. Du kannst den MQTT-Alarm auch in Home Assistant, OpenHAB oder jedem anderen MQTT-Subscriber verarbeiten.
 
-#### Kann ich statt Telegram etwas anderes nutzen?
+#### Kann ich statt Telegram etwas anderes in Node-RED nutzen?
 
 Ja. Der Node-RED Flow ist nur ein Beispiel. Du kannst die Nachricht auch per E-Mail, Discord, Pushover, Signal etc. senden — dafür gibt es entsprechende Node-RED-Nodes. In meinem Fall nutze ich Telegram und weitere Flows, die auf die Melderauslösung reagieren. Stichwort hier: Lichtsteuerung zur Haustür bei Alamierung in der Dämmerung oder Nachts.
 
@@ -101,7 +109,7 @@ Empfohlene Maßnahmen:
 
 #### Was ist, wenn der D1 Mini abstürzt?
 
-Der Hardware-Watchdog setzt den D1 Mini nach ~1,7 Sekunden zurück. Danach verbindet er sich neu mit WiFi und MQTT.
+Der Hardware-Watchdog setzt den D1 Mini nach ~1,7 Sekunden zurück. Danach verbindet er sich neu mit WiFi und MQTT. Damit sollte einem Absturz oder Freeze vorgebeugt sein.
 
 ---
 
@@ -113,9 +121,13 @@ Der Hardware-Watchdog setzt den D1 Mini nach ~1,7 Sekunden zurück. Danach verbi
 
 PagerAlarm is a MicroPython project for the D1 Mini (ESP8266) that detects when a fire department pager triggers an alarm in the docking station and forwards this alarm via MQTT.
 
-#### Which pagers does this work with?
+#### Which pagers/alert devices does this work with?
 
-The system does not detect the pager itself, but the **electrical contact via a built-in relay**. Any pager or alert device that has a contact closure at the docking station will work.
+The system does not detect the alert device itself, but the **electrical contact via a built-in relay at the docking station of the alert device**. Any pager or alert device that has a contact closure at the docking station will work.
+
+#### Why the detour via the D1 Mini?
+
+At this point I already have a Node-RED and MQTT broker in my home network, which is coupled with my home automation. There are guides that show a similar concept with Node-RED directly on a Raspberry Pi Zero 2. My problem at this point is that the Raspberry Pi Zero 2 and the alert device's docking station require a separate power supply, which I didn't want.
 
 #### Do I need special hardware?
 
@@ -151,13 +163,17 @@ That is the intended behavior! The 40-second cooldown prevents dozens of alarms 
 
 You need to mill or have the PCB manufactured yourself. If you have a small mill at home, you can produce it yourself. You can purchase the D1 Mini from usual online shops.
 
+#### Can I use a breadboard for this?
+
+The basic circuit is not complicated, but the power supply to the D1 Mini and the alert device could become complicated. However, you are of course free to implement the basic setup differently.
+
 #### Can I build without a 3D printer?
 
 Yes. The housing is purely cosmetic/practical. The board can also be mounted freely. However, make sure that exposed contact points can cause short circuits and malfunction.
 
 #### What is the difference between USB Type A and Type B?
 
-- **Type B** = Power supply for the PCB and pager (e.g. from a USB power adapter)
+- **Type B** = Power supply for the PCB and alert device (e.g. from a USB power adapter)
 - **Type A** = Power output to the docking station
 
 #### Is a 100 Ω resistor sufficient for the LED?
@@ -172,13 +188,13 @@ No, the board is designed so that you don't have to solder the resistor if you d
 
 #### Do I absolutely need MQTT?
 
-Yes, this project is designed to send the pager alarm status to an MQTT broker. This is easily done with a Raspberry Pi or existing home automation and is quickly set up.
+Yes, this project is designed to send the alert device alarm status to an MQTT broker. This is easily done with a Raspberry Pi or existing home automation and is quickly set up.
 
 #### Do I absolutely need Node-RED?
 
 No. Node-RED is optional. You can also process the MQTT alarm in Home Assistant, OpenHAB, or any other MQTT subscriber.
 
-#### Can I use something other than Telegram?
+#### Can I use something other than Telegram in Node-RED?
 
 Yes. The Node-RED flow is just an example. You can also send the message via email, Discord, Pushover, Signal, etc. — there are corresponding Node-RED nodes for that. In my case, I use Telegram and additional flows that react to the alarm trigger. Key point here: door lighting control when alarming at dusk or at night.
 
@@ -204,7 +220,7 @@ Recommended measures:
 
 #### What if the D1 Mini crashes?
 
-The hardware watchdog resets the D1 Mini after ~1.7 seconds. After that, it reconnects to WiFi and MQTT.
+The hardware watchdog resets the D1 Mini after ~1.7 seconds. After that, it reconnects to WiFi and MQTT. This should prevent a crash or freeze.
 
 ---
 

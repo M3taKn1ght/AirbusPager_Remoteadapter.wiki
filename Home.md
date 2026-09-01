@@ -15,12 +15,13 @@ Willkommen im **PagerAlarm Docking Adapter** Wiki! Hier findest du detaillierte 
 | [Node-RED Setup](Node-RED-Setup)   | Node-RED- und Telegram-Bot-Konfiguration      |
 | [Troubleshooting](Troubleshooting) | Häufige Probleme und Lösungen                 |
 | [FAQ](FAQ)                         | Häufig gestellte Fragen                       |
+| [Changelog](Changelog)             | Versionshistorie und große Änderungen         |
 
 ### Projektübersicht
 
 **PagerAlarm** ist ein leichter MicroPython-basierter MQTT-Sender für den D1 Mini (ESP8266). Er erkennt, wenn ein Pager in eine Dockingstation gesteckt wird, und löst über MQTT einen Alarm aus.
 
-- **Repository:** [M3taKn1ght/PagerAlarm_Remoteadapter](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
+- **Repository:** [NoJoWei/PagerAlarm](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
 - **Aktuelles Release:** [v0.0.2](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.2)
 - **Lizenz:** MIT
 
@@ -31,7 +32,7 @@ Willkommen im **PagerAlarm Docking Adapter** Wiki! Hier findest du detaillierte 
 3. `config_dock.py` konfigurieren
 4. `main.py`, `config_dock.py` und `netconn.py` hochladen
 
-Die vollständige Anleitung findest du in der [README](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter).
+Die vollständige Anleitung findest du in der [README](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/blob/main/README.md).
 
 ---
 
@@ -48,12 +49,13 @@ Welcome to the **PagerAlarm Docking Adapter** wiki! This is the place for detail
 | [Node-RED Setup](Node-RED-Setup)   | Detailed Node-RED and Telegram bot configuration |
 | [Troubleshooting](Troubleshooting) | Common problems and solutions                    |
 | [FAQ](FAQ)                         | Frequently asked questions                       |
+| [Changelog](Changelog)             | Version history and major changes                |
 
 ### Project Overview
 
 **PagerAlarm** is a lightweight MicroPython-based MQTT sender for the D1 Mini (ESP8266). It detects when a pager is inserted into a docking station and triggers remote alerts via MQTT.
 
-- **Repository:** [M3taKn1ght/PagerAlarm_Remoteadapter](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
+- **Repository:** [NoJoWei/PagerAlarm](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
 - **Latest Release:** [v0.0.2](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.2)
 - **License:** MIT
 
@@ -64,4 +66,4 @@ Welcome to the **PagerAlarm Docking Adapter** wiki! This is the place for detail
 3. Configure `config_dock.py`
 4. Upload `main.py`, `config_dock.py`, and `netconn.py`
 
-For the full setup, see the [README](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter).
+For the full setup, see the [README](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/blob/main/README.md).

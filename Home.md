@@ -25,6 +25,8 @@ Willkommen im **PagerAlarm Docking Adapter** Wiki! Hier findest du detaillierte 
 - **Aktuelles Release:** [v0.0.2](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.2)
 - **Lizenz:** MIT
 
+> ⚠️ **Hinweis:** Dieses Projekt nutzt die frei verwendbare Relaisschnittstelle der Airbus P8GR-Dockingstation. Es greift **nicht** auf die sogenannte Modem-Funktion zu. Dadurch wird nur die Auslösung (Alarmierung) des Pagers erkannt – es können keine Inhalte oder Informationen der Meldung ausgelesen werden.
+
 ### Quick Start
 
 1. MicroPython auf den D1 Mini flashen
@@ -58,6 +60,8 @@ Welcome to the **PagerAlarm Docking Adapter** wiki! This is the place for detail
 - **Repository:** [NoJoWei/PagerAlarm](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
 - **Latest Release:** [v0.0.2](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.2)
 - **License:** MIT
+
+> ⚠️ **Disclaimer:** This project uses the freely available relay interface of the Airbus P8GR docking station. It does **not** use the so-called modem function. Therefore, only the pager's alert (activation) is detected — no contents or information from the message can be read out.
 
 ### Getting Started (Quick)
 

@@ -6,6 +6,30 @@ Diese Seite dokumentiert alle **großen Änderungen** am PagerAlarm Projekt — 
 
 ## Deutsch
 
+### v0.0.3 – Config-Fix & LED-Timing (v0.0.2 Hotfix)
+
+**Datum:** 12. September 2026  
+**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+
+**Korrigiert:**
+- **`MQTT_RETAIN` in `config_dock.py` ergänzt** — `main.py` verwies seit v0.0.2 auf `cfg.MQTT_RETAIN`, der Parameter war aber nie in der Konfigurationsdatei vorhanden. Das führte zu einem `AttributeError` beim Start, sobald der D1 Mini versuchte, die erste Alarm-Nachricht zu publizieren.
+- **`LED_BLINK_MS` korrigiert** — wurde in v0.0.2 versehentlich auf `80` gesetzt, ist jetzt wieder auf `300` ms zurückgestellt (passend zur Dokumentation und zum tatsächlichen Cooldown-Blink-Verhalten).
+
+**Geändert:**
+- `config_dock.py` enthält jetzt englische Inline-Kommentare zu jedem Parameter.
+- `MQTT_RETAIN = True` als Standardwert (letzte Alarm-Nachricht bleibt auf dem Broker erhalten).
+
+**Upgrade von v0.0.2:**
+- **`config_dock.py` muss aktualisiert werden!**
+- Füge den fehlenden Parameter hinzu:
+  ```python
+  # Neu in v0.0.3
+  MQTT_RETAIN = True
+  ```
+- Alternativ: komplette `config_dock.py` aus v0.0.3 übernehmen — alle anderen Einstellungen bleiben identisch.
+
+---
+
 ### v0.0.2 – Debounce-Rewrite (Fehlalarm-Fix)
 
 **Datum:** 02. September 2026  
@@ -47,6 +71,30 @@ Diese Seite dokumentiert alle **großen Änderungen** am PagerAlarm Projekt — 
 ---
 
 ## English
+
+### v0.0.3 – Config Fix & LED Timing (v0.0.2 Hotfix)
+
+**Date:** 12 September 2026  
+**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+
+**Fixed:**
+- **Missing `MQTT_RETAIN` parameter in `config_dock.py`** — `main.py` referenced `cfg.MQTT_RETAIN` since v0.0.2, but the parameter was never present in the config file. This caused an `AttributeError` on startup when the firmware tried to publish the first alert message.
+- **`LED_BLINK_MS` corrected** — accidentally set to `80` in v0.0.2, now restored to `300` ms (matching documentation and actual cooldown blink behaviour).
+
+**Changed:**
+- `config_dock.py` now ships with inline English comments explaining every parameter.
+- `MQTT_RETAIN = True` as default (last alert message is retained on the broker).
+
+**Upgrading from v0.0.2:**
+- **`config_dock.py` must be updated!**
+- Add the missing parameter:
+  ```python
+  # New in v0.0.3
+  MQTT_RETAIN = True
+  ```
+- Alternatively, replace your entire `config_dock.py` with the v0.0.3 version — all other settings remain identical.
+
+---
 
 ### v0.0.2 – Debounce Rewrite (False-Alarm Fix)
 

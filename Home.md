@@ -22,7 +22,7 @@ Willkommen im **PagerAlarm Docking Adapter** Wiki! Hier findest du detaillierte 
 **PagerAlarm** ist ein leichter MicroPython-basierter MQTT-Sender für den D1 Mini (ESP8266). Er erkennt, wenn ein Pager in eine Dockingstation gesteckt wird, und löst über MQTT einen Alarm aus.
 
 - **Repository:** [AirbusPager_Remoteadapter](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
-- **Aktuelles Release:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+- **Aktuelles Release:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/0.0.3)
 - **Lizenz:** MIT
 
 > ⚠️ **Hinweis:** Dieses Projekt nutzt die frei verwendbare Relaisschnittstelle der Airbus P8GR-Dockingstation. Es greift **nicht** auf die sogenannte Modem-Funktion zu. Dadurch wird nur die Auslösung (Alarmierung) des Pagers erkannt – es können keine Inhalte oder Informationen der Meldung ausgelesen werden.
@@ -58,7 +58,7 @@ Welcome to the **PagerAlarm Docking Adapter** wiki! This is the place for detail
 **PagerAlarm** is a lightweight MicroPython-based MQTT sender for the D1 Mini (ESP8266). It detects when a pager is inserted into a docking station and triggers remote alerts via MQTT.
 
 - **Repository:** [AirbusPager_Remoteadapter](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter)
-- **Latest Release:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+- **Latest Release:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/0.0.3)
 - **License:** MIT
 
 > ⚠️ **Disclaimer:** This project uses the freely available relay interface of the Airbus P8GR docking station. It does **not** use the so-called modem function. Therefore, only the pager's alert (activation) is detected — no contents or information from the message can be read out.

@@ -9,7 +9,7 @@ Diese Seite dokumentiert alle **großen Änderungen** am PagerAlarm Projekt — 
 ### v0.0.3 – Config-Fix & LED-Timing (v0.0.2 Hotfix)
 
 **Datum:** 12. September 2026  
-**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/0.0.3)
 
 **Korrigiert:**
 - **`MQTT_RETAIN` in `config_dock.py` ergänzt** — `main.py` verwies seit v0.0.2 auf `cfg.MQTT_RETAIN`, der Parameter war aber nie in der Konfigurationsdatei vorhanden. Das führte zu einem `AttributeError` beim Start, sobald der D1 Mini versuchte, die erste Alarm-Nachricht zu publizieren.
@@ -75,7 +75,7 @@ Diese Seite dokumentiert alle **großen Änderungen** am PagerAlarm Projekt — 
 ### v0.0.3 – Config Fix & LED Timing (v0.0.2 Hotfix)
 
 **Date:** 12 September 2026  
-**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/v0.0.3)
+**Tag:** [v0.0.3](https://github.com/M3taKn1ght/AirbusPager_Remoteadapter/releases/tag/0.0.3)
 
 **Fixed:**
 - **Missing `MQTT_RETAIN` parameter in `config_dock.py`** — `main.py` referenced `cfg.MQTT_RETAIN` since v0.0.2, but the parameter was never present in the config file. This caused an `AttributeError` on startup when the firmware tried to publish the first alert message.
